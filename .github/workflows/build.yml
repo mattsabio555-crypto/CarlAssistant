@@ -2,7 +2,7 @@ name: Compilar Carl AI APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -18,11 +18,8 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar build-tools y platform 34
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Aceptar licencias e instalar SDK 34
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Compilar y firmar APK
         run: |
