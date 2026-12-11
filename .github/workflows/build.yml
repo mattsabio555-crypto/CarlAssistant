@@ -18,13 +18,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Aceptar licencias e instalar SDK 34
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
-
       - name: Compilar y firmar APK
         run: |
-          SDK_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/34.0.0"
+          SDK_JAR=$(ls -v "$ANDROID_HOME"/platforms/android-*/android.jar | tail -n 1)
+          BUILD_TOOLS=$(ls -dv "$ANDROID_HOME"/build-tools/* | tail -n 1)
+          echo "Usando SDK: $SDK_JAR"
+          echo "Usando Build Tools: $BUILD_TOOLS"
+
           mkdir -p build/gen build/obj build/apk
 
           "$BUILD_TOOLS/aapt2" link -o build/apk/unsigned.apk --manifest AndroidManifest.xml -I "$SDK_JAR" --java build/gen
