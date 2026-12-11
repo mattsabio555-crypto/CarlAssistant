@@ -20,10 +20,13 @@ jobs:
 
       - name: Compilar y firmar APK
         run: |
-          SDK_JAR=$(ls -v "$ANDROID_HOME"/platforms/android-*/android.jar | tail -n 1)
-          BUILD_TOOLS=$(ls -dv "$ANDROID_HOME"/build-tools/* | tail -n 1)
-          echo "Usando SDK: $SDK_JAR"
-          echo "Usando Build Tools: $BUILD_TOOLS"
+          set -e
+          SDK_JAR=$(find /usr/local/lib/android/sdk -name "android.jar" 2>/dev/null | sort -V | tail -n 1)
+          AAPT2=$(find /usr/local/lib/android/sdk -name "aapt2" 2>/dev/null | sort -V | tail -n 1)
+          BUILD_TOOLS=$(dirname "$AAPT2")
+
+          echo "SDK_JAR: $SDK_JAR"
+          echo "BUILD_TOOLS: $BUILD_TOOLS"
 
           mkdir -p build/gen build/obj build/apk
 
